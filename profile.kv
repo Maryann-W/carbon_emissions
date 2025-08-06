@@ -1,0 +1,169 @@
+#:import dp kivy.metrics.dp
+#:import MDRoundFlatButton kivymd.uix.button.MDRoundFlatButton
+#:import MDTextFieldRect kivymd.uix.textfield.MDTextFieldRect
+
+ProfileScreen:
+    name: "profile"
+
+    CustomTextInput:
+        background_color: 1, 1, 1, 1  # White background
+        border: (1, 1, 1, 1)
+        canvas.after:
+            Color:
+                rgba: 1, 1, 1, 1
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [20, 20, 20, 20]
+
+
+    BoxLayout:
+        orientation: 'vertical'
+
+        # Top app bar with back arrow and title
+        MDTopAppBar:
+            title: 'Profile'
+            left_action_items: [['arrow-left', lambda x: app.change_screen('dashboard')]]
+
+        BoxLayout:
+
+            orientation: 'vertical'
+            spacing: dp(0)
+            padding: 10
+
+
+            AnchorLayout:
+                anchor_x: 'center'
+                anchor_y: 'top'
+                pos_hint: {'top': 1}
+
+                FloatLayout:
+                    size_hint_y: None
+                    height: dp(200)
+
+                    canvas:
+                        Color:
+                            rgb: 1, 1, 1
+                        Ellipse:
+                            pos: self.width / 2 - 100, self.height -- 170
+                            size: 200, 200
+                            source: 'C:/Users/Khim/Pictures/1634705726566.jpg'
+                            angle_start: 0
+                            angle_end: 360
+
+                        Color:
+                            rgb: 0, 0, 1
+                        Ellipse:
+                            pos: self.width / 2 + 55, self.height -- 190
+                            size: 50, 50
+
+                        Color:
+                            rgb: 1, 1, 1  # White color
+
+                        # Draw a line inside the circle
+                        Line:
+                            points: self.width / 2 + 70, self.height -- 210, self.width / 2 + 95, self.height -- 220
+                            width: 3  # Adjust the width of the line
+
+                    on_touch_down: root.change_profile_picture(*args)
+
+
+            MDBoxLayout:
+                orientation: 'vertical'
+                padding: 0, 2, 0 ,20  # (left, top, right, bottom)
+
+                MDLabel:
+                    text: 'Name:'
+                    size_hint_x: None
+                    width: dp(60)
+                    theme_text_color: "Secondary"
+                    valign: 'middle'
+                    bold: True  # Make the label bold
+
+                MDBoxLayout:
+                    orientation: 'vertical'
+
+                    MDBoxLayout:
+                        orientation: 'horizontal'
+                        spacing: dp(10)
+
+                        MDTextFieldRect:
+                            id: name_textfield
+                            readonly: True
+                            height: dp(30)  # Adjust the height as needed
+                            pos_hint: {'center_y': 0.5, 'x': 0.3}
+                            size_hint: (None, None)
+                            size: (dp(220), dp(35))
+
+
+                        MDRoundFlatButton:
+                            text: 'Edit'
+                            on_release: app.toggle_edit(name_textfield)
+
+                MDBoxLayout:
+                    orientation: 'horizontal'
+                    spacing: dp(20)
+
+
+                    MDLabel:
+                        text: 'Username:'
+                        size_hint_x: None
+                        width: dp(120)
+                        theme_text_color: "Secondary"
+                        bold: True
+
+                MDBoxLayout:
+                    orientation: 'horizontal'
+                    spacing: dp(10)
+
+                    MDTextFieldRect:
+                        id: username_textfield
+                        readonly: True
+                        height: dp(30)  # Adjust the height as needed
+                        pos_hint: {'center_y': 0.5, 'x': 0.3}
+                        size_hint: (None, None)
+                        size: (dp(220), dp(35))
+
+                    MDRoundFlatButton:
+                        text: 'Edit'
+                        on_release: app.toggle_edit(username_textfield)
+
+                MDBoxLayout:
+                    orientation: 'horizontal'
+                    spacing: dp(10)
+
+
+                    MDLabel:
+                        text: 'Email:'
+                        size_hint_x: None
+                        width: dp(120)
+                        theme_text_color: "Secondary"
+                        bold: True
+
+                MDBoxLayout:
+                    orientation: 'horizontal'
+                    spacing: dp(10)
+
+                    MDTextFieldRect:
+                        id: email_textfield
+                        readonly: True
+                        height: dp(30)  # Adjust the height as needed
+                        pos_hint: {'center_y': 0.5, 'x': 0.3}
+                        size_hint: (None, None)
+                        size: (dp(220), dp(35))
+
+                    MDRoundFlatButton:
+                        text: 'Edit'
+                        on_release: app.toggle_edit(email_textfield)
+
+
+            MDRaisedButton:
+                text: 'Save Changes'
+                pos_hint: {'center_x': 0.5}
+                on_release: app.save_changes()
+
+
+
+
+
+         #'C:/Users/Khim/Pictures/1634705726566.jpg'

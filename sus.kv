@@ -1,0 +1,18 @@
+<BoxLayout>:
+    orientation: 'vertical'
+    spacing: 10
+
+    Spinner:
+        text: "Select Sector"
+        values: root.sector_images.keys()
+        on_text: app.on_spinner_change(self, self.text)
+
+    Label:
+        text: app.commentary_label.text
+        size_hint_y: None
+        height: 100
+
+    Image:
+        source: 'default_image.jpg'
+        size_hint_y: None
+        height: 300

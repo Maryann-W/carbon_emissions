@@ -1,0 +1,196 @@
+DashboardScreen:
+    name: "dashboard"
+    MDNavigationLayout:
+
+        ScreenManager:
+
+            Screen:
+
+                BoxLayout:
+                    orientation: 'vertical'
+
+
+
+                    MDTopAppBar:
+                        title: 'Carbon-Tracking'
+                        left_action_items: [["menu", lambda x: nav_drawer.set_state("open")]]
+                        elevation: 5
+
+                    MDLabel:
+                        theme_text_color: "Custom"
+                        text_color: app.theme_cls.primary_color
+                        font_style: "Subtitle1"
+                        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+                    Widget:
+
+        MDNavigationDrawer:
+            id: nav_drawer
+            size_hint: (0.85, 1)  # Adjust the width (0.5 for half)
+            theme_text_size: "5dp"
+            md_bg_color: 1,1,1,1  # Semi-transparent background
+            on_release: nav_drawer.set_state("close")  # Close when clicking outside
+
+            BoxLayout:
+                orientation: 'vertical'
+                padding: 0,0
+                spacing: 0
+
+                ScrollView:
+
+                    MDList:
+                        divider: None
+
+                        IconLeftWidget:
+                            icon: "assets/img_5.png"
+                            on_release:
+                                root.manager.transition.direction = "left"
+                                root.manager.current = "profile"
+
+
+                        TwoLineAvatarIconListItem:
+                            text: root.user_first_name
+                            secondary_text: root.user_email
+                            on_release: app.handle_menu_item("user_profile")
+
+
+                        OneLineIconListItem:
+                            text: "Carbon Literacy"
+                            on_release:
+                                root.manager.transition.direction = "right"
+                                root.manager.current = "Literacy"
+
+                            IconLeftWidget:
+                                icon: "assets/img_6.png"
+                                theme_text_color: "Custom"
+                                text_color: app.theme_cls.text_color
+                                font_size: "12sp"
+
+                        OneLineIconListItem:
+                            text: "Emissions History"
+                            font_size: "8sp"
+                            on_release: app.handle_menu_item("emissions_history")
+
+                            IconLeftWidget:
+                                icon: "assets/img_7.png"
+                                theme_text_color: "Custom"
+                                text_color: app.theme_cls.text_color
+                                font_size: "8sp"
+
+                        OneLineIconListItem:
+                            text: "Emission by Sector"
+                            font_size: "8sp"
+                            on_release: app.handle_menu_item("emission_by_sector")
+
+                            IconLeftWidget:
+                                icon: "assets/img_8.png"
+                                theme_text_color: "Custom"
+                                text_color: app.theme_cls.text_color
+                                font_size: "8sp"
+
+                        OneLineIconListItem:
+                            text: "Emission by Year"
+                            font_size: "12sp"
+                            on_release: app.handle_menu_item("emission_by_year")
+
+                            IconLeftWidget:
+                                icon: "assets/img_9.png"
+                                theme_text_color: "Custom"
+                                text_color: app.theme_cls.text_color
+                                font_size: "12sp"
+
+                        OneLineIconListItem:
+                            text: "Emission Tracking"
+                            on_release: app.handle_menu_item("Literacy")
+
+                            IconLeftWidget:
+                                icon: "assets/img_10.png"
+
+                        OneLineIconListItem:
+                            text: "Footprint Scanner"
+                            on_release: app.handle_menu_item("footprint_scanner")
+
+                            IconLeftWidget:
+                                icon: "assets/img_11.png"
+
+                        OneLineIconListItem:
+                            text: "Footprint Calculator"
+                            on_release: app.handle_menu_item("footprint_calculator")
+
+                            IconLeftWidget:
+                                icon: "assets/img_13.png"
+
+                        OneLineIconListItem:
+                            text: "Community Forum"
+                            on_release: app.handle_menu_item("community_forum")
+
+                            IconLeftWidget:
+                                icon: "assets/img_14.png"
+
+                        OneLineIconListItem:
+                            text: "assets/Footprint Game"
+                            on_release: app.handle_menu_item("footprint_game")
+
+                            IconLeftWidget:
+                                icon: "assets/img_15.png"
+
+                        OneLineIconListItem:
+                            text: "CarbonTrack AI"
+                            on_release: app.handle_menu_item("carbontrack_ai")
+
+                            IconLeftWidget:
+                                icon: "assets/img_17.png"
+
+                        OneLineIconListItem:
+                            text: "AQIs"
+                            on_release: app.handle_menu_item("aqis")
+
+                            IconLeftWidget:
+                                icon: "assets/img_19.png"
+
+                        OneLineIconListItem:
+                            text: "News"
+                            on_release: app.handle_menu_item("news")
+
+                            IconLeftWidget:
+                                icon: "assets/img_21.png"
+
+                        OneLineIconListItem:
+                            text: "Carpooling AI"
+                            on_release:
+                                root.manager.transition.direction = "right"
+                                root.manager.current = "carpooling"
+
+                            IconLeftWidget:
+                                icon: "assets/img_16.png"
+
+                        OneLineIconListItem:
+                            text: "Sustainability Tips"
+                            on_release: app.handle_menu_item("sustainability_tips")
+
+                            IconLeftWidget:
+                                icon: "assets/img_18.png"
+
+                        OneLineIconListItem:
+                            text: "Shift to Green"
+                            on_release: app.handle_menu_item("shift_to_green")
+
+                            IconLeftWidget:
+                                icon: "assets/img_20.png"
+
+                        OneLineIconListItem:
+                            text: "FAQs"
+                            on_release: app.handle_menu_item("faqs")
+
+                            IconLeftWidget:
+                                icon: "assets/img_22.png"
+
+                        OneLineIconListItem:
+                            text: "Voice Assistant"
+                            on_release: app.handle_menu_item("voice_assistant")
+
+                            IconLeftWidget:
+                                icon: "assets/img_23.png"
+
+
+

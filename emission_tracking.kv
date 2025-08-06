@@ -1,0 +1,101 @@
+MDScreen:
+    name: "emission_tracking"
+
+    orientation: "vertical"
+    spacing: 10
+    padding: 10
+
+    MDFloatLayout:
+
+        MDTopAppBar:
+            title: 'Emission Tracking'
+            left_action_items: [["menu", lambda x: nav_drawer.set_state("open")]]
+            elevation: 5
+            pos_hint: {"top": 1}
+
+        MDLabel:
+            text: "EMISSION TRACKING SECTOR-WISE"
+            font_name: "BPoppins"
+            font_size: "26dp"
+            pos_hint: {"center_x": .5, "center_y": .85}
+            halign: "center"
+            color: rgba(0, 0, 59, 255)
+
+        MDFloatLayout:
+            size_hint: .9, .07
+            pos_hint: {"center_x": .5, "center_y": .63}
+
+            canvas.before:
+                Color:
+                    rgba: 178, 178, 178, 255  # Background color of the TextInput
+                RoundedRectangle:
+                    size: self.size
+                    pos: self.pos
+                    radius: [10,]
+
+            MDTextFieldRect:
+                hint_text: "Input Forecast Years"
+                font_name: "MPoppins"
+                size_hint_y: .75
+                pos_hint: {"center_x": .5, "center_y": .5}
+                background_color: 1, 1, 1, 0
+                foreground_color: rgba(0, 0, 59, 255)
+                cursor_color: rgba(0, 0, 59, 255)
+                font_size: "14sp"
+                cursor_width: "2sp"
+                multiline: False
+
+            MDFloatLayout:
+                pos_hint: {"center_x": .5, "center_y": 0}
+                size_hint_y: .03
+                md_bg_color: rgba(178, 178, 178, 255)
+
+        MDFloatLayout:
+            size_hint: .9, .07
+            pos_hint: {"center_x": .5, "center_y": .54}
+
+            canvas.before:
+                Color:
+                    rgba: 178, 178, 178, 255  # Background color of the TextInput
+                RoundedRectangle:
+                    size: self.size
+                    pos: self.pos
+                    radius: [10,]
+
+            MDTextFieldRect:
+                id: sector_text_input
+                hint_text: "Select a sector"
+                font_name: "MPoppins"
+                size_hint_y: .75
+                pos_hint: {"center_x": .5, "center_y": .5}
+                background_color: 0, 0, 0, 0
+                foreground_color: rgba(0, 0, 59, 255)
+                cursor_color: rgba(0, 0, 59, 255)
+                font_size: "14sp"
+                cursor_width: "2sp"
+                multiline: False
+                on_focus: if self.focus: self.text = ""
+                on_touch_down: if self.collide_point(*self.to_window(*args[1].pos)): root.show_sector_menu(self)
+
+
+            MDFloatLayout:
+                pos_hint: {"center_x": .5, "center_y": 0}
+                size_hint_y: .03
+                md_bg_color: rgba(178, 178, 178, 255)
+
+        Button:
+            text: "Forecast"
+            size_hint: .66, .065
+            pos_hint: {"center_x": .5, "center_y": .4}
+            background_color: 0, 0, 0, 0
+            font_name: "BPoppins"
+            on_release:
+                app.root.get_screen("emission_tracking").forecast_button_click(sector_text_input.text, int(forecast_years_input.text))
+
+            canvas.before:
+                Color:
+                    rgb: rgba(52, 0, 231, 255)
+                RoundedRectangle:
+                    size: self.size
+                    pos: self.pos
+                    radius: [5]

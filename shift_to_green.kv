@@ -1,0 +1,27 @@
+
+MDScreen:
+    name: "shift_to_green"
+
+    orientation: "vertical"
+    spacing: 10
+    padding: 10
+
+
+
+    MDRectangleFlatButton:
+        text: "Generate Comment"
+        font_name: "BPoppins"
+        font_size: "11sp"
+        pos_hint:{"center_x":.55, "center_y":.04}
+        color: rgba(52,0,231, 255)
+        font_size: "16sp"
+        on_press: root.generate_comment()
+        canvas.before:
+            Color:
+                rgb: rgba(52, 0, 231, 255)
+            RoundedRectangle:
+                size: self.size
+                pos: self.pos
+                radius: [5]
+
+
